@@ -6,12 +6,12 @@
     {
       "name": "CC-BY-4.0",
       "path": "https://droughtmonitor.unl.edu/About/Permission.aspx",
-      "title": "US Drought Monitor: data and maps may be used by third parties, including commercially, with credit to the U.S. Drought Monitor, jointly produced by the National Drought Mitigation Center at the University of Nebraska-Lincoln, USDA and NOAA"
+      "title": "Our CC BY 4.0 label for the US Drought Monitor's permission: data and maps may be used by third parties, including commercially, with credit (\"Data courtesy of NDMC, via https://droughtmonitor.unl.edu\"); produced by NDMC at the University of Nebraska-Lincoln, USDA, NOAA and NASA"
     }
   ],
   "sources": [
     {
-      "title": "U.S. Drought Monitor, Drought Severity Statistics by Area Percent (NDMC, USDA, NOAA)",
+      "title": "U.S. Drought Monitor, Drought Severity Statistics by Area Percent (NDMC, USDA, NOAA, NASA)",
       "path": "https://droughtmonitor.unl.edu/DmData/DataDownload/ComprehensiveStatistics.aspx"
     },
     {
