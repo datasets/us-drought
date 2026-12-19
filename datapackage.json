@@ -1,0 +1,189 @@
+{
+  "name": "us-drought",
+  "title": "Share of the US in Drought, Weekly since 2000 (US Drought Monitor)",
+  "description": "At the peak of the 2012 drought, in late September, 65% of the contiguous United States was in drought, the most since the US Drought Monitor began in 2000; 2022 and 2026 came close, at 63%, while in April 2019 only 2% was. The weekly share of US land area in each category of drought since January 2000, for the contiguous states and the whole country, from the US Drought Monitor. Updated weekly.",
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "path": "https://droughtmonitor.unl.edu/About/Permission.aspx",
+      "title": "US Drought Monitor: data and maps may be used by third parties, including commercially, with credit to the U.S. Drought Monitor, jointly produced by the National Drought Mitigation Center at the University of Nebraska-Lincoln, USDA and NOAA"
+    }
+  ],
+  "sources": [
+    {
+      "title": "U.S. Drought Monitor, Drought Severity Statistics by Area Percent (NDMC, USDA, NOAA)",
+      "path": "https://droughtmonitor.unl.edu/DmData/DataDownload/ComprehensiveStatistics.aspx"
+    },
+    {
+      "title": "USDM data services API",
+      "path": "https://usdmdataservices.unl.edu/api/USStatistics/GetDroughtSeverityStatisticsByAreaPercent?aoi=us&startdate=1/1/2000&enddate=12/31/2027&statisticsType=1"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "weekly",
+    "workflow": ".github/workflows/update.yml"
+  },
+  "status": "monitored",
+  "resources": [
+    {
+      "name": "drought",
+      "path": "data/drought.csv",
+      "title": "Weekly share of US land area by drought category",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "week_start",
+          "area"
+        ],
+        "fields": [
+          {
+            "name": "week_start",
+            "type": "date",
+            "description": "First day of the week the map is valid for (Tuesday)."
+          },
+          {
+            "name": "week_end",
+            "type": "date",
+            "description": "Last day of that week."
+          },
+          {
+            "name": "area",
+            "type": "string",
+            "description": "contiguous_us (the 48 contiguous states) or all_us (including Alaska, Hawaii and Puerto Rico)."
+          },
+          {
+            "name": "no_drought_pct",
+            "type": "number",
+            "description": "Share of land area with no drought or abnormal dryness, per cent."
+          },
+          {
+            "name": "abnormally_dry_or_worse_pct",
+            "type": "number",
+            "description": "Share abnormally dry (D0) or in drought, per cent."
+          },
+          {
+            "name": "moderate_drought_or_worse_pct",
+            "type": "number",
+            "description": "Share in drought: moderate (D1) or worse, per cent. This is the usual headline measure."
+          },
+          {
+            "name": "severe_drought_or_worse_pct",
+            "type": "number",
+            "description": "Share in severe drought (D2) or worse, per cent."
+          },
+          {
+            "name": "extreme_drought_or_worse_pct",
+            "type": "number",
+            "description": "Share in extreme (D3) or exceptional drought, per cent."
+          },
+          {
+            "name": "exceptional_drought_pct",
+            "type": "number",
+            "description": "Share in exceptional drought (D4), per cent."
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "in-drought",
+      "title": "In 2012, 65% of the contiguous US was in drought, a record since 2000",
+      "description": "Share of the contiguous United States in drought (moderate or worse, D1-D4) and in extreme drought or worse (D3-D4), per cent, weekly since 2000 (US Drought Monitor).",
+      "resources": [
+        "drought"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 320,
+        "transform": [
+          {
+            "filter": "datum.area == 'contiguous_us'"
+          },
+          {
+            "fold": [
+              "moderate_drought_or_worse_pct",
+              "extreme_drought_or_worse_pct"
+            ],
+            "as": [
+              "k",
+              "v"
+            ]
+          },
+          {
+            "calculate": "toNumber(datum.v)",
+            "as": "pct"
+          },
+          {
+            "calculate": "datum.k == 'moderate_drought_or_worse_pct' ? 'In drought (D1-D4)' : 'Extreme or exceptional (D3-D4)'",
+            "as": "Category"
+          }
+        ],
+        "mark": {
+          "type": "area",
+          "opacity": 0.85
+        },
+        "encoding": {
+          "x": {
+            "field": "week_start",
+            "type": "temporal",
+            "axis": {
+              "title": null,
+              "format": "%Y",
+              "tickCount": 14
+            }
+          },
+          "y": {
+            "field": "pct",
+            "type": "quantitative",
+            "stack": null,
+            "scale": {
+              "domain": [
+                0,
+                100
+              ]
+            },
+            "axis": {
+              "title": "Share of contiguous US land area (%)"
+            }
+          },
+          "color": {
+            "field": "Category",
+            "type": "nominal",
+            "title": null,
+            "scale": {
+              "domain": [
+                "In drought (D1-D4)",
+                "Extreme or exceptional (D3-D4)"
+              ],
+              "range": [
+                "#d97706",
+                "#7f1d1d"
+              ]
+            }
+          },
+          "tooltip": [
+            {
+              "field": "week_start",
+              "type": "temporal",
+              "format": "%d %b %Y",
+              "title": "Week of"
+            },
+            {
+              "field": "Category"
+            },
+            {
+              "field": "pct",
+              "type": "quantitative",
+              "format": ".1f",
+              "title": "%"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
