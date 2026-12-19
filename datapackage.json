@@ -124,7 +124,7 @@
         ],
         "mark": {
           "type": "area",
-          "opacity": 0.85
+          "opacity": 0.9
         },
         "encoding": {
           "x": {
@@ -160,8 +160,8 @@
                 "Extreme or exceptional (D3-D4)"
               ],
               "range": [
-                "#d97706",
-                "#7f1d1d"
+                "#8b929d",
+                "#111827"
               ]
             }
           },
