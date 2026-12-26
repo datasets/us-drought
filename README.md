@@ -3,7 +3,7 @@ At the peak of the 2012 drought, in late September, 65% of the contiguous United
 ## What stands out
 
 - **The worst extreme drought came in 2021**: in August that year 27% of the contiguous US was in extreme or exceptional drought.
-- **2022 was the driest year on average**: over the year, 54% of the contiguous US was in drought each week, just ahead of 2026 so far (52%) and 2012 (50%).
+- **2022 was the driest year on average**: over the year, 54% of the contiguous US was in drought in an average week, against 50% in 2012. The 2026 average was 51% up to the map of 22 December.
 - **In mid-December 2026 a third of the contiguous US was in drought.**
 
 ## Data
